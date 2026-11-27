@@ -1,0 +1,10 @@
+<div class="container-fluid mt-5">
+    <div class="row">
+        <div class="col-md-4">
+            <app-student-form [getEditObj]="sendEditObj" (emitNewStd)="onAddStd($event)" (emitUpdatedStd)="onUpdateStd($event)"></app-student-form>
+        </div>
+        <div class="col-md-8">
+            <app-student-table [studentsArr]="stdArr" (emitEdit)="setEditObj($event)" (emitRemove)="onRemoveStd($event)"></app-student-table>
+        </div>
+    </div>
+</div>

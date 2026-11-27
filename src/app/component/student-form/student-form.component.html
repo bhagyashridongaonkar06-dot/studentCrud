@@ -1,0 +1,39 @@
+<div class="card">
+    <h3 class="text-center bg-info m-0">Student Form</h3>
+    <div class="card-body">
+    <h1 class="text-center"
+    [ngClass]="{
+        'text-info' : !isInEditMode,
+        'text-warning' : isInEditMode
+    }"
+    >{{isInEditMode ? 'Update Student' : 'Add Student'}}</h1>
+        <form #stdForm="ngForm" (ngSubmit)="onAdd()">
+            <div class="form-group">
+                <label for="fname">First Name</label>
+            <input type="text" name="fname" class="form-control" required id="fname" ngModel>
+
+            <label for="lname">Last Name</label>
+            <input type="text" name="lname" class="form-control" required id="lname" ngModel>
+
+            <label for="email">Email</label>
+            <input type="text" name="email" class="form-control" required id="email" ngModel>
+
+            <label for="contact">Contact</label>
+            <input type="number" name="contact" class="form-control" required id="contact" ngModel>
+
+            <label for="status">Status</label>
+            <select name="status" id="status" class="form-control" required ngModel>
+                <option [ngValue]="true">Yes</option>
+                <option [ngValue]="false">No</option>
+            </select>
+
+            <button mat-raised-button color="primary" 
+            *ngIf="!isInEditMode"
+            class="btn btn-block mt-3" type="submit">Add Student</button>
+            <button mat-raised-button color="accent" 
+            *ngIf="isInEditMode" (click)="onUpdate()"
+            class="btn btn-block mt-3" type="button">Update Student</button>
+            </div>
+        </form>
+    </div>
+</div>

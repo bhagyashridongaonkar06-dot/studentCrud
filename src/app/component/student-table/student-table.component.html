@@ -1,0 +1,38 @@
+<div class="card">
+    <h3 class="text-center bg-info">Student List</h3>
+    <div class="card-body m-0">
+        <table class="table table-bordered m-0">
+            <thead class="">
+                <tr>
+                    <th>SrNo</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Email</th>
+                    <th>Contact</th>
+                    <th>Status</th>
+                    <th>Edit</th>
+                    <th>Remove</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let std of studentsArr; let i=index">
+                    <td>{{i + 1}}</td>
+                    <td>{{std.fname}}</td>
+                    <td>{{std.lname}}</td>
+                    <td>{{std.email}}</td>
+                    <td>{{std.contact}}</td>
+                    <td><span class="badge text-dark text-center p-1" [ngClass]="{
+                        'badge-success' : std.status,
+                        'badge-danger' : !std.status
+                    }">{{std.status ? 'Active' : 'InActive'}}</span></td>
+                    <td class="text-center"><button 
+                        (click)="onEdit(std)"
+                        mat-mini-fab color="primary"><mat-icon>edit</mat-icon></button></td>
+                    <td class="text-center"><button 
+                        (click)="onRemove(std.stdId)"
+                        mat-mini-fab color="warn"><mat-icon>delete</mat-icon></button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
